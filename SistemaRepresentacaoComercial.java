@@ -15,6 +15,7 @@ public class SistemaRepresentacaoComercial{
             System.out.println("1 - Analise de NF (valores/atrasos)");
             System.out.println("0 - SAIR");
             opcao = scanner.nextInt();
+            scanner.nextLine();
             switch (opcao) {  
             case 0:
                 System.out.println("Finalizando do sistema.....");
@@ -37,6 +38,7 @@ public class SistemaRepresentacaoComercial{
     }
 
     public static void analiseNotaFiscal( Scanner scanner){
+
 
         int totalNfProcessadass = 0;
         int situacoesValidas = 0;
@@ -127,4 +129,55 @@ public class SistemaRepresentacaoComercial{
 
 
     }
+
+    public static void normalizadorDeRegistros(Scanner scanner){
+        System.out.println("---> Normalização de dados");
+        System.out.println("(1) - Para usar dados padroes do sistema");
+        System.out.println("(2) - Para inserir dados proprios novos");
+        System.out.println("(0) - Sair");
+        int opcao = -1;
+        
+
+        do{
+            opcao = scanner.nextInt();
+            scanner.nextLine();
+            switch (opcao) {
+                case 1:
+                    
+                    break;
+                
+                case 2: 
+                    while (true) {
+                        System.out.println("Insira o Numero da NF,Nome Cliente, UF(estado) e Codigo (Exemplo campo1;campo2;campo3;codigo): ");
+                        String dadosParaNormalizar = scanner.nextLine();
+
+                        if(dadosParaNormalizar == null || dadosParaNormalizar.isBlank() ){
+                            System.out.println("INVALIDO: Dados não pode ser vazios");
+                            continue;
+                        }
+                        String[] dados = dadosParaNormalizar.split(";", -1);
+
+                        if(dados.length!=4){
+                            System.out.println("INVALIDO: Os dados devem possuir exatamente 4 campos");
+                            continue;
+                        }
+                    break;
+
+                default:
+                    System.out.println("INVALIDO: Escolha uma opção valida");
+                    break;
+                }
+            }
+        }while (opcao != 0);
+        
+    }
+
+
+            
+        
+    }
+
+
+
+
 }
