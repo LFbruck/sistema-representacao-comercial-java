@@ -13,6 +13,7 @@ public class SistemaRepresentacaoComercial{
 
             System.out.println("Selecione uma opcão: ");
             System.out.println("1 - Analise de NF (valores/atrasos)");
+            System.out.println("2 - Normalização de Dados");
             System.out.println("0 - SAIR");
             opcao = scanner.nextInt();
             scanner.nextLine();
@@ -23,6 +24,10 @@ public class SistemaRepresentacaoComercial{
                 break;
             case 1:
                 analiseNotaFiscal(scanner);
+                break;
+
+            case 2:
+                normalizadorDeRegistros(scanner);
                 break;
         
             default:
@@ -131,19 +136,81 @@ public class SistemaRepresentacaoComercial{
     }
 
     public static void normalizadorDeRegistros(Scanner scanner){
-        System.out.println("---> Normalização de dados");
-        System.out.println("(1) - Para usar dados padroes do sistema");
-        System.out.println("(2) - Para inserir dados proprios novos");
-        System.out.println("(0) - Sair");
+        System.out.println("---> Normalização de dados"); 
+        
         int opcao = -1;
         
 
         do{
+
+            System.out.println("(1) - Para usar dados padroes do sistema");
+            System.out.println("(2) - Para inserir dados proprios novos");
+            System.out.println("(0) - Sair");
             opcao = scanner.nextInt();
             scanner.nextLine();
             switch (opcao) {
+
+                case 0:
+                    break;
                 case 1:
+                    String[] dadosPadrao = {"1045;BAHAMAS SA;MG;SM-0011",
+                    "4522;SUPER ROYAL;RJ;SM-0002",
+                    "7776;BRAMIL SM;RJ;SM-0003","2784;DISPROPAN ;MG",
+                    "9621;COMERCIAL PORTO;RJ;DS-0005"}; 
                     
+                    for(String cliente : dadosPadrao){
+                        if(cliente == null || cliente.isBlank()){
+                            System.out.println("INVALIDO: Cliente vazio");
+                            continue;
+                        }
+
+                        String[] dados = cliente.split(";", -1);
+                        if(dados.length !=4){
+                            System.out.println("INVALIDO: Cliente com dado faltando (DISPROPAN)");
+                            continue;
+                        }
+
+                        String numeroNF = dados[0].trim();
+                        String nomeCliente = dados[1].trim();
+                        String estadoCliente = dados[2].trim();
+                        String codigoCliente = dados[3].trim(); 
+                        
+                        String codigoClienteNormalizado = codigoCliente.trim().toUpperCase().replace("-","").replace(" ","");
+                        boolean valido = codigoClienteNormalizado.length() == 6;
+
+                        if(valido){
+                            for (int i=0; i< 2;i+=1){
+                                if(!Character.isLetter(codigoClienteNormalizado.charAt(i))){
+                                    valido = false;
+                                    break;
+                                }
+                            }
+                        }
+
+                        if(valido){
+                            for(int i=2; i<6;i+=1){
+                                if(!Character.isDigit(codigoClienteNormalizado.charAt(i))){
+                                    valido = false;
+                                    break;
+                                }
+                            }
+                        }
+                        String status;
+                        status = valido ? "VALIDO" : "INVALIDO";
+                        System.out.printf("Numero NF: %s - Nome: %s - UF: %s - Codigo Cleinte: %s - Status: %s%n", 
+                        numeroNF,nomeCliente, estadoCliente,codigoClienteNormalizado,status );
+
+
+                    }
+                    System.out.println("------------------------------------------");
+                    System.out.println("\n Deseja normalizar novos dados? (S/N): ");
+                    String continuar = scanner.nextLine().trim().toUpperCase();
+                    if(continuar.equals("S")){
+                        continue;
+                    }else{
+                        opcao = 0;
+                    }
+
                     break;
                 
                 case 2: 
@@ -161,21 +228,67 @@ public class SistemaRepresentacaoComercial{
                             System.out.println("INVALIDO: Os dados devem possuir exatamente 4 campos");
                             continue;
                         }
+
+                        for(String cliente : dados){
+                            if(cliente == null || cliente.isBlank()){
+                                System.out.println("INVALIDO: Cliente vazio");
+                                break;
+                            }
+                        }
+
+                        String numeroNF = dados[0].trim();
+                        String nomeCliente = dados[1].trim();
+                        String estadoCliente = dados[2].trim();
+                        String codigoCliente = dados[3].trim(); 
+                        
+                        String codigoClienteNormalizado = codigoCliente.trim().toUpperCase().replace("-","").replace(" ","");
+                        boolean valido = codigoClienteNormalizado.length() == 6;
+
+                        if(valido){
+                            for (int i=0; i< 2;i+=1){
+                                if(!Character.isLetter(codigoClienteNormalizado.charAt(i))){
+                                    valido = false;
+                                    break;
+                                }
+                            }
+                        }
+
+                        if(valido){
+                            for(int i=2; i<6;i+=1){
+                                if(!Character.isDigit(codigoClienteNormalizado.charAt(i))){
+                                    valido = false;
+                                    break;
+                                }
+                            }
+                        }
+                        String status;
+                        status = valido ? "VALIDO" : "INVALIDO";
+                        System.out.printf("Numero NF: %s - Nome: %s - UF: %s - Codigo Cleinte: %s - Status: %s%n", 
+                        numeroNF,nomeCliente, estadoCliente,codigoClienteNormalizado,status );
+                        System.out.println("------------------------------------------");
+                    System.out.println("\n Deseja normalizar novos dados? (S/N): ");
+                     continuar = scanner.nextLine().trim().toUpperCase();
+                    if(continuar.equals("S")){
+                        continue;
+                    }else{
+                        opcao = 0;
+                    }
                     break;
+                    }
 
                 default:
                     System.out.println("INVALIDO: Escolha uma opção valida");
                     break;
                 }
-            }
-        }while (opcao != 0);
+        }while(opcao != 0);
+  
         
     }
 
 
             
         
-    }
+    
 
 
 
