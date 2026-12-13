@@ -176,7 +176,7 @@ public class SistemaRepresentacaoComercial{
                         String estadoCliente = dados[2].trim();
                         String codigoCliente = dados[3].trim(); 
                         
-                        String codigoClienteNormalizado = codigoCliente.trim().toUpperCase().replace("-","").replace(" ","");
+                        String codigoClienteNormalizado = normalizarCodigo(codigoCliente);
                         boolean valido = codigoClienteNormalizado.length() == 6;
 
                         if(valido){
@@ -242,7 +242,7 @@ public class SistemaRepresentacaoComercial{
                         String estadoCliente = dados[2].trim();
                         String codigoCliente = dados[3].trim(); 
                         
-                        String codigoClienteNormalizado = codigoCliente.trim().toUpperCase().replace("-","").replace(" ","");
+                        String codigoClienteNormalizado = normalizarCodigo(codigoCliente);
                         boolean valido = codigoClienteNormalizado.length() == 6;
 
                         if(valido){
@@ -291,7 +291,8 @@ public class SistemaRepresentacaoComercial{
 
     }
 
-    public static void normalizarCodigo(String codigo){
+    public static String normalizarCodigo(String codigo){
+       return codigo.trim().toUpperCase().replace("-","").replace(" ","");
 
     }
 
