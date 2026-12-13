@@ -164,7 +164,8 @@ public class SistemaRepresentacaoComercial{
                             continue;
                         }
 
-                        String[] dados = cliente.split(";", -1);
+                        String[] dados = separarCampo(cliente);
+    
                         if(dados.length !=4){
                             System.out.println("INVALIDO: Cliente com dado faltando (DISPROPAN)");
                             continue;
@@ -222,7 +223,7 @@ public class SistemaRepresentacaoComercial{
                             System.out.println("INVALIDO: Dados não pode ser vazios");
                             continue;
                         }
-                        String[] dados = dadosParaNormalizar.split(";", -1);
+                        String[] dados = separarCampo(dadosParaNormalizar);
 
                         if(dados.length!=4){
                             System.out.println("INVALIDO: Os dados devem possuir exatamente 4 campos");
@@ -285,7 +286,18 @@ public class SistemaRepresentacaoComercial{
         
     }
 
+    public static String[] separarCampo(String linha){
+        return linha.split(";", -1);
 
+    }
+
+    public static void normalizarCodigo(String codigo){
+
+    }
+
+    public static void codigoValido(){
+
+    }
             
         
     
