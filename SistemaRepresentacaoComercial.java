@@ -7,9 +7,32 @@ public class SistemaRepresentacaoComercial{
         System.out.println("Nome do sistema: " + System.getProperty("os.name") );
 
         Scanner scanner = new Scanner(System.in);
+        int opcao = -1;
+     
+        do{
 
-        analiseNotaFiscal(scanner);
+            System.out.println("Selecione uma opcão: ");
+            System.out.println("1 - Analise de NF (valores/atrasos)");
+            System.out.println("0 - SAIR");
+            opcao = scanner.nextInt();
+            switch (opcao) {  
+            case 0:
+                System.out.println("Finalizando do sistema.....");
+                System.out.println("Dev: Luiz Filipe Bruck Reis Mattos (AT - Java)");
+                break;
+            case 1:
+                analiseNotaFiscal(scanner);
+                break;
+        
+            default:
+                System.out.println("Erro: opcao invalida!");
+                break;
+            }
+            
+        }while(opcao != 0);
         scanner.close();
+
+
         
     }
 
@@ -28,8 +51,6 @@ public class SistemaRepresentacaoComercial{
             double valorNF = scanner.nextDouble();
             double valorFinalNF = valorNF;
             double penalidade = 0;
-            valorTotalAcumuladoNF += valorNF;
-            
 
             if(valorNF == 0){
                 
@@ -40,7 +61,7 @@ public class SistemaRepresentacaoComercial{
                 situacoesInvalidas +=1;
                 continue;
             }
-
+            valorTotalAcumuladoNF += valorNF;
 
             totalNfProcessadass+=1;
 
