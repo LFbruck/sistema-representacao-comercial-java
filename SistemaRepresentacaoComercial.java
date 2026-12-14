@@ -282,6 +282,16 @@ public class SistemaRepresentacaoComercial{
         return valido;
 
     }
+    public static boolean[] codigoValido(String[] codigos){
+
+        boolean[] resultados = new boolean[codigos.length];
+        for(int i=0; i< codigos.length;i+=1){
+            resultados[i] = codigoValido(codigos[i]);
+
+        }
+        return resultados;
+
+    }
             
         
     
