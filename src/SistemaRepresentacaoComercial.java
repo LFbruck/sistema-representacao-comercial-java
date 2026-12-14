@@ -1,5 +1,8 @@
 
+import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.FilterWriter;
 import java.io.IOException;
@@ -39,7 +42,9 @@ public class SistemaRepresentacaoComercial{
             System.out.println("2 - Normalização de Dados");
             System.out.println("3 - Visualizar Clientes Cadastrados no Sistema (Interface)");
             System.out.println("4 - Verificar Clientes Liberados");
-            System.out.println("5 - Fazer Novo Pedido");
+            System.out.println("5 - Fazer Novo Pedido (*Tratamento de exceções)");
+            System.out.println("6 - Historico de Pedidos/Operações");
+
             
             System.out.println("0 - SAIR");
             opcao = scanner.nextInt();
@@ -414,7 +419,7 @@ public class SistemaRepresentacaoComercial{
     }
 
     public static void registrarHistorico(String linha){
-        try(BufferedWriter writer = new BufferedWriter(new FileWriter("historico_operacoes.txt", true))) {
+        try(BufferedWriter writer = new BufferedWriter(new FileWriter("historico_pedidos.txt", true))) {
 
             writer.write(linha);
             writer.newLine();
@@ -424,6 +429,25 @@ public class SistemaRepresentacaoComercial{
             System.out.println("Erro na gravação do historico de oprações: " + e.getMessage());
         }
     }
+    public static void exibirHistorico(){
+        File arquivo = new File("historico_pedidos.txt");
+
+        if(!arquivo.exists()){
+            System.out.println("Nenhum pedido registrando ainda. Realize um novo pedido na opção (5)");
+            return;
+        }
+        try (BufferedReader reader = new BufferedReader(new FileReader(arquivo))) {
+        String linha;
+        boolean temConteudo = false;
+        System.out.println("---------------------------------------");
+        System.out.println("----> Historico de pedidos:");
+        while ((linha = reader.readLine()) != null) {
+            System.out.println(linha);
+            temConteudo = true;
+        }
+    }catch (IOException e) {
+        System.out.println("Erro no historico: " + e.getMessage());
+    }
             
         
     
@@ -431,4 +455,5 @@ public class SistemaRepresentacaoComercial{
 
 
 
+}
 }
