@@ -1,19 +1,32 @@
+package src;
 import java.util.Scanner;
+
+import src.Cliente.AtuacaoCliente;
 
 public class SistemaRepresentacaoComercial{
     public static void main(String[] args){
-        System.out.println(" --- BEM VINDO AO SISTEMA DE REPRESENTAÇÃO COMERCIAL --- ");
-        System.out.println("Versão do java: " + System.getProperty("java.version") );
-        System.out.println("Nome do sistema: " + System.getProperty("os.name") );
+
+        Cliente[] clientesCadastrados = { 
+            new Cliente("Padaria Manchester","MG", 10000, "IU8753", AtuacaoCliente.PADARIA),
+            new Cliente("Fleipan","MG", 300000, "PP8323", AtuacaoCliente.DISTIRBUIDOR),
+            new Cliente("Grupo Bahamas","MG", 900000, "AS2394", AtuacaoCliente.SUPERMERCADO)
+        };
+        
 
         Scanner scanner = new Scanner(System.in);
         int opcao = -1;
+
+        System.out.println(" --- BEM VINDO AO SISTEMA DE REPRESENTAÇÃO COMERCIAL --- ");
+        System.out.println("Versão do java: " + System.getProperty("java.version") );
+        System.out.println("Nome do sistema: " + System.getProperty("os.name") );
      
         do{
 
             System.out.println("Selecione uma opcão: ");
             System.out.println("1 - Analise de NF (valores/atrasos)");
             System.out.println("2 - Normalização de Dados");
+            System.out.println("3 - Visualizar Clientes Cadastrados no Sistema");
+            
             System.out.println("0 - SAIR");
             opcao = scanner.nextInt();
             scanner.nextLine();
@@ -29,7 +42,32 @@ public class SistemaRepresentacaoComercial{
             case 2:
                 normalizadorDeRegistros(scanner);
                 break;
-        
+            case 3:
+                System.out.println("---> Clientes Cadastrados:");
+                String alterar;
+                if(clientesCadastrados == null || clientesCadastrados.length ==0){
+                    System.out.println("Nenhum cleinte ativo cadastrado");
+
+                }else{
+                    for(Cliente cliente : clientesCadastrados){
+                        System.out.println(cliente.resumo());
+                        System.out.println("Deseja alterar o limite de credito do cliente? (S/N): ");
+                        alterar = scanner.nextLine();
+
+                        if(alterar.trim().toUpperCase().equals("S")){
+                            System.out.println("Insira o novo limite de credito (para alterar deve estar entre 0 e 50mil): ");
+                            double novoLimite = scanner.nextDouble();
+                            scanner.nextLine();
+                            boolean atualizacaoFeita = cliente.atualizarLimiteCredito(novoLimite);
+                            if(atualizacaoFeita){
+                                System.out.println("Sucesso novo limite de credito do cliente atualziado para: R$" + novoLimite);
+                            }else{
+                                System.out.println("INVALIDO: Não foi possivel atualiz o limite do cliente");
+                            }
+                        }
+                        
+                    }
+                }
             default:
                 System.out.println("Erro: opcao invalida!");
                 break;
@@ -230,6 +268,7 @@ public class SistemaRepresentacaoComercial{
                         status = valido ? "VALIDO" : "INVALIDO";
                         System.out.printf("Numero NF: %s - Nome: %s - UF: %s - Codigo Cleinte: %s - Status: %s%n", 
                         numeroNF,nomeCliente, estadoCliente,codigoClienteNormalizado,status );
+                        
                         System.out.println("------------------------------------------");
                     System.out.println("\n Deseja normalizar novos dados? (S/N): ");
                      continuar = scanner.nextLine().trim().toUpperCase();
