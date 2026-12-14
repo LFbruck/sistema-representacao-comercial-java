@@ -14,7 +14,7 @@ public class ClienteSupermercado extends Cliente {
 
     @Override
     public int prazoPagamentoDias(){
-        return 75;
+        return 60;
     }
     @Override
     public String prioridadeEntrega(){
