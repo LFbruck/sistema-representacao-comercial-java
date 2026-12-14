@@ -49,6 +49,18 @@ public abstract class Cliente {
         return String.format("\n(%s) - %s / Uf: %s / Atuação: %s / Limite de credito: %s", codigoCliente,nome,uf,porte,limiteCredito);
     }
 
+    public void aprovarPedido(double valorPedido) throws OperacaoComercialException{
+        if(valorPedido <= 0){
+            throw new  OperacaoComercialException("Não permitido: valor do pedido tem que ser maior que R$0.");
+
+        }
+
+        if(valorPedido > getLimiteCredito()){
+            throw new OperacaoComercialException("Limite de credito excedido! Valor pedido: " + valorPedido + " - Limite Atual: " + getLimiteCredito());
+            
+        }
+    }
+
     public abstract int prazoPagamentoDias();
     public abstract String prioridadeEntrega();
 
