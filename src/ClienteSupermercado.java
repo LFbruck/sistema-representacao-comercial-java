@@ -26,4 +26,8 @@ public class ClienteSupermercado extends Cliente implements LiberacaoComercial{
     public boolean estaLiberado(){
         return getLimiteCredito() >0 && numeroDeLojas > 5;
     }
+    @Override
+    public String descricao() {
+        return getNome();
+    }
 }
