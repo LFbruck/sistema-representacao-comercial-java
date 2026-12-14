@@ -1,9 +1,8 @@
 
+public abstract class Cliente {
 
-public class Cliente {
-
-    public enum AtuacaoCliente{
-        PADARIA,SUPERMERCADO,MERCADO,DISTRIBUIDOR
+    public enum PorteCliente{
+        PEQUENO, MEDIO, GRANDE
 
     }
 
@@ -11,14 +10,14 @@ public class Cliente {
     private String uf;
     private double limiteCredito;
     private String codigoCliente;
-    private AtuacaoCliente atuacao;
+    private PorteCliente porte;
 
-    public Cliente(String nome, String uf, double limiteCredito, String codigoCliente, AtuacaoCliente atuacao){
+    public Cliente(String nome, String uf, double limiteCredito, String codigoCliente, PorteCliente porte){
         this.nome = nome;
         this.uf = uf;
         this.limiteCredito = limiteCredito;
         this.codigoCliente = codigoCliente;
-        this.atuacao = atuacao;
+        this.porte = porte;
 
     }
 
@@ -35,8 +34,8 @@ public class Cliente {
         return codigoCliente;
     }
 
-    public AtuacaoCliente getAtuacao(){
-        return  atuacao;
+    public PorteCliente getPorte(){
+        return  porte;
 
     }
     public boolean atualizarLimiteCredito(double novoLimite){
@@ -47,8 +46,11 @@ public class Cliente {
         return true;
     }
     public String resumo(){
-        return String.format("(%s) - %s / Uf: %s / Atuação: %s / Limite de credito: %s", codigoCliente,nome,uf,atuacao,limiteCredito);
+        return String.format("(%s) - %s / Uf: %s / Atuação: %s / Limite de credito: %s", codigoCliente,nome,uf,porte,limiteCredito);
     }
+
+    public abstract int prazoPagamentoDias();
+    public abstract String prioridadeEntrega();
 
 
 }
