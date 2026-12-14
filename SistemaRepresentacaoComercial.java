@@ -177,25 +177,7 @@ public class SistemaRepresentacaoComercial{
                         String codigoCliente = dados[3].trim(); 
                         
                         String codigoClienteNormalizado = normalizarCodigo(codigoCliente);
-                        boolean valido = codigoClienteNormalizado.length() == 6;
-
-                        if(valido){
-                            for (int i=0; i< 2;i+=1){
-                                if(!Character.isLetter(codigoClienteNormalizado.charAt(i))){
-                                    valido = false;
-                                    break;
-                                }
-                            }
-                        }
-
-                        if(valido){
-                            for(int i=2; i<6;i+=1){
-                                if(!Character.isDigit(codigoClienteNormalizado.charAt(i))){
-                                    valido = false;
-                                    break;
-                                }
-                            }
-                        }
+                        boolean valido =codigoValido(codigoClienteNormalizado);
                         String status;
                         status = valido ? "VALIDO" : "INVALIDO";
                         System.out.printf("Numero NF: %s - Nome: %s - UF: %s - Codigo Cleinte: %s - Status: %s%n", 
@@ -243,25 +225,7 @@ public class SistemaRepresentacaoComercial{
                         String codigoCliente = dados[3].trim(); 
                         
                         String codigoClienteNormalizado = normalizarCodigo(codigoCliente);
-                        boolean valido = codigoClienteNormalizado.length() == 6;
-
-                        if(valido){
-                            for (int i=0; i< 2;i+=1){
-                                if(!Character.isLetter(codigoClienteNormalizado.charAt(i))){
-                                    valido = false;
-                                    break;
-                                }
-                            }
-                        }
-
-                        if(valido){
-                            for(int i=2; i<6;i+=1){
-                                if(!Character.isDigit(codigoClienteNormalizado.charAt(i))){
-                                    valido = false;
-                                    break;
-                                }
-                            }
-                        }
+                        boolean valido = codigoValido(codigoClienteNormalizado);
                         String status;
                         status = valido ? "VALIDO" : "INVALIDO";
                         System.out.printf("Numero NF: %s - Nome: %s - UF: %s - Codigo Cleinte: %s - Status: %s%n", 
@@ -296,7 +260,26 @@ public class SistemaRepresentacaoComercial{
 
     }
 
-    public static void codigoValido(){
+    public static boolean codigoValido(String codigo){
+        boolean valido = codigo.length() == 6;
+        if(valido){
+            for (int i=0; i< 2;i+=1){
+                if(!Character.isLetter(codigo.charAt(i))){
+                    valido = false;
+                    break;
+                }
+                }
+        }
+
+        if(valido){
+            for(int i=2; i<6;i+=1){
+                if(!Character.isDigit(codigo.charAt(i))){
+                    valido = false;
+                    break;
+                    }
+                }
+        }
+        return valido;
 
     }
             
