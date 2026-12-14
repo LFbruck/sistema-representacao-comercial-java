@@ -3,7 +3,7 @@
 public class Cliente {
 
     public enum AtuacaoCliente{
-        PADARIA,SUPERMERCADO,MERCADO,DISTIRBUIDOR
+        PADARIA,SUPERMERCADO,MERCADO,DISTRIBUIDOR
 
     }
 

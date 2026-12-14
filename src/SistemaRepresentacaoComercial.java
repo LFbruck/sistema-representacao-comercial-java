@@ -48,6 +48,10 @@ public class SistemaRepresentacaoComercial{
 
                 }else{
                     for(Cliente cliente : clientesCadastrados){
+                        System.out.println(cliente.resumo());}
+
+                    for(Cliente cliente : clientesCadastrados){
+                        System.out.println("----> Alteração Limite:");
                         System.out.println(cliente.resumo());
                         System.out.println("Deseja alterar o limite de credito do cliente? (S/N): ");
                         alterar = scanner.nextLine();
