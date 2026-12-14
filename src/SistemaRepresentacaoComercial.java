@@ -215,13 +215,13 @@ public class SistemaRepresentacaoComercial{
                 int buscaExistente2= buscarProdutoLinha(identificadoresProdutos[2],4);
                 int buscaInexistente = buscarProdutoLinha(identificadoresProdutos[1],99);
 
-                System.out.println("Busca 1 existente ( id=1/linha=0): " + (buscaExistente1!=-1 ? "encotrada na linha 0, coluna: "
+                System.out.println("Busca 1 EXISTENTE ( id=1/linha=0): " + (buscaExistente1!=-1 ? "encotrada na linha 0, coluna: "
                 + buscaExistente1 + "(" + catalogoProdutos[0][buscaExistente1] + ")": "nao encontrado"));
 
-                 System.out.println("Busca 2 existente ( id = 4 / linha 2): " + (buscaExistente1!=-1 ? "encotrada na linha 2, coluna: "
-+ buscaExistente1 + "(" + catalogoProdutos[0][buscaExistente1] + ")": "nao encontrado"));
+                 System.out.println("Busca 2 EXISTENTE ( id = 4 / linha 2): " + (buscaExistente2!=-1 ? "encotrada na linha 2, coluna: "
++ buscaExistente2 + "(" + catalogoProdutos[2][buscaExistente2] + ")": "nao encontrado"));
 
-                System.out.println("Busca 3 existente ( id = 99 / linha = 1): " + (buscaExistente1!=-1 ? "encotrada na linha 1, coluna: "+ buscaExistente1 + "(" + catalogoProdutos[0][buscaExistente1] + ")": "nao encontrado"));
+                System.out.println("Busca 3 INEXISTENTE ( id = 99 / linha = 1): " + (buscaInexistente!=-1 ? "encotrada na linha 1, coluna: "+ buscaInexistente + "(" + catalogoProdutos[0][buscaExistente1] + ")": "nao encontrado"));
 
 
 
