@@ -48,15 +48,30 @@ public class SistemaRepresentacaoComercial{
 
                 }else{
                     for(Cliente cliente : clientesCadastrados){
-                        System.out.println(cliente.resumo());}
+                        System.out.println(cliente.resumo());
+                        System.out.printf("Prazo: %s Dias - Prioridade Entrega: %s %n", 
+                        cliente.prazoPagamentoDias(), cliente.prioridadeEntrega());
+
+                        if(cliente instanceof ClientePadaria padaria){
+                            System.out.printf("Numero de padeiros: %s \n", padaria.getNumeroDePadeiros());
+                        }else if(cliente instanceof ClienteDistribuidor distribuidor){
+                            System.out.printf("Numero de clientes atendidos por esse cleinte: %s \n", distribuidor.getNumeroDeClientes());
+                            
+                        }else if(cliente instanceof ClienteSupermercado supermercado){
+                            System.out.printf("Numero de Lojas do Cliente: %s \n" , supermercado.getNumeroDeLojas());
+                        }
+                    }
 
                     for(Cliente cliente : clientesCadastrados){
-                        System.out.println("----> Alteração Limite:");
+                        System.out.println("\n----> Alteração Limite:");
                         System.out.println(cliente.resumo());
-                        System.out.println("Deseja alterar o limite de credito do cliente? (S/N): ");
+                        System.out.println("Deseja alterar o limite de credito do cliente? (Sim/Não (proximo) 0 Sair): ");
                         alterar = scanner.nextLine();
+                        if(alterar.equals("0")){
+                            break;
+                        }
 
-                        if(alterar.trim().toUpperCase().equals("S")){
+                        if(alterar.trim().toUpperCase().equals("SIM")){
                             System.out.println("Insira o novo limite de credito (para alterar deve estar entre 0 e 50mil): ");
                             double novoLimite = scanner.nextDouble();
                             scanner.nextLine();
@@ -69,7 +84,7 @@ public class SistemaRepresentacaoComercial{
                         }
                         
                     }
-                }
+                }break;
             default:
                 System.out.println("Erro: opcao invalida!");
                 break;

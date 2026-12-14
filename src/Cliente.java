@@ -46,7 +46,7 @@ public abstract class Cliente {
         return true;
     }
     public String resumo(){
-        return String.format("(%s) - %s / Uf: %s / Atuação: %s / Limite de credito: %s", codigoCliente,nome,uf,porte,limiteCredito);
+        return String.format("\n(%s) - %s / Uf: %s / Atuação: %s / Limite de credito: %s", codigoCliente,nome,uf,porte,limiteCredito);
     }
 
     public abstract int prazoPagamentoDias();
