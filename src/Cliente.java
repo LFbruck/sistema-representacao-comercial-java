@@ -2,7 +2,7 @@
 public abstract class Cliente {
 
     public enum PorteCliente{
-        PEQUENO, MEDIO, GRANDE
+        PEQUENO, MEDIO, GRANDE, REDE
 
     }
 

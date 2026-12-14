@@ -4,11 +4,11 @@ import java.util.Scanner;
 public class SistemaRepresentacaoComercial{
     public static void main(String[] args){
 
-        // Cliente[] clientesCadastrados = { 
-        //     new Cliente("Padaria Manchester","MG", 10000, "IU8753", Cliente.PorteCliente.PEQUENO),
-        //     new Cliente("Fleipan","MG", 300000, "PP8323", Cliente.PorteCliente.MEDIO),
-        //     new Cliente("Grupo Bahamas","MG", 900000, "AS2394", Cliente.PorteCliente.GRANDE)
-        // };
+        Cliente[] clientesCadastrados = { 
+            new ClientePadaria("Padaria Manchester", "MG", 10000, "IU7654", Cliente.PorteCliente.PEQUENO,4),
+            new ClienteDistribuidor("Fleipan","MG", 300000, "PP8323", Cliente.PorteCliente.MEDIO, 387),
+            new ClienteSupermercado("Grupo Bahamas","MG", 900000, "AS2394", Cliente.PorteCliente.GRANDE,85)
+        };
         
 
         Scanner scanner = new Scanner(System.in);

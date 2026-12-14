@@ -18,7 +18,7 @@ public class ClienteDistribuidor extends Cliente {
     }
     @Override
     public String prioridadeEntrega(){
-        String prioridade = "Media (Com a gendamento)";
+        String prioridade = "Media (Com agendamento)";
         return prioridade;
     }
 }
