@@ -1,4 +1,4 @@
-package src;
+
 
 public class Cliente {
 
@@ -39,7 +39,7 @@ public class Cliente {
         return  atuacao;
 
     }
-    public boolean ataualizarLimiteCredito(double novoLimite){
+    public boolean atualizarLimiteCredito(double novoLimite){
         if(novoLimite < 0 || novoLimite > 50000){
             return false;
         }
