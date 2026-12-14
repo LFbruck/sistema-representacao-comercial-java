@@ -9,7 +9,15 @@ public class SistemaRepresentacaoComercial{
             new ClienteDistribuidor("Fleipan","MG", 300000, "PP8323", Cliente.PorteCliente.MEDIO, 387),
             new ClienteSupermercado("Grupo Bahamas","MG", 900000, "AS2394", Cliente.PorteCliente.GRANDE,85)
         };
-        
+
+        ClientePadaria padariaTesteInterface = new ClientePadaria("Padaria Manchester", "MG", 10000, "IU7654", Cliente.PorteCliente.PEQUENO,4);
+        ClienteDistribuidor distirbuidorTesteInterface = new ClienteDistribuidor("Fleipan","MG", 300000, "PP8323", Cliente.PorteCliente.MEDIO, 387);
+        ClienteSupermercado supermercadoTesteInterface = new ClienteSupermercado("Grupo Bahamas","MG", 900000, "AS2394", Cliente.PorteCliente.GRANDE,85);
+
+        LiberacaoComercial liberacaoComercialSemEstado = () -> true;
+        LiberacaoComercial[] liberados = {
+            padariaTesteInterface,distirbuidorTesteInterface,supermercadoTesteInterface,liberacaoComercialSemEstado
+        };
 
         Scanner scanner = new Scanner(System.in);
         int opcao = -1;
@@ -23,7 +31,8 @@ public class SistemaRepresentacaoComercial{
             System.out.println("Selecione uma opcão: ");
             System.out.println("1 - Analise de NF (valores/atrasos)");
             System.out.println("2 - Normalização de Dados");
-            System.out.println("3 - Visualizar Clientes Cadastrados no Sistema");
+            System.out.println("3 - Visualizar Clientes Cadastrados no Sistema (Interface)");
+            System.out.println("4 - Verificar Clientes Liberados");
             
             System.out.println("0 - SAIR");
             opcao = scanner.nextInt();
@@ -85,6 +94,14 @@ public class SistemaRepresentacaoComercial{
                         
                     }
                 }break;
+
+            case 4:
+                System.out.println("\n --> Verifcação de Liberação comercial: ");
+                for(LiberacaoComercial item: liberados){
+                    System.out.printf("Cliente (%s) - liberado?: %s%n" ,item.descricao(), item.estaLiberado());
+                }
+                break;
+
             default:
                 System.out.println("Erro: opcao invalida!");
                 break;

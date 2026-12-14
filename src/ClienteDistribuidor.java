@@ -1,4 +1,4 @@
-public class ClienteDistribuidor extends Cliente {
+public class ClienteDistribuidor extends Cliente implements LiberacaoComercial {
 
     private int numeroAproxDeClientes;
 
@@ -20,5 +20,14 @@ public class ClienteDistribuidor extends Cliente {
     public String prioridadeEntrega(){
         String prioridade = "Media (Com agendamento)";
         return prioridade;
+    }
+
+    @Override
+    public boolean estaLiberado(){
+        return getLimiteCredito() >0 && numeroAproxDeClientes >= 5;
+    }
+    @Override
+    public String descricao() {
+        return getNome();
     }
 }

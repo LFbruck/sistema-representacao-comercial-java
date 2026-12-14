@@ -1,4 +1,4 @@
-public class ClienteSupermercado extends Cliente {
+public class ClienteSupermercado extends Cliente implements LiberacaoComercial{
 
     private int numeroDeLojas;
 
@@ -20,5 +20,10 @@ public class ClienteSupermercado extends Cliente {
     public String prioridadeEntrega(){
         String prioridade = "Alta (Com agendamento)";
         return prioridade;
+    }
+
+    @Override
+    public boolean estaLiberado(){
+        return getLimiteCredito() >0 && numeroDeLojas > 5;
     }
 }

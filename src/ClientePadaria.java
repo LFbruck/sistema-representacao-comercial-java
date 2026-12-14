@@ -1,4 +1,4 @@
-public class ClientePadaria extends Cliente {
+public class ClientePadaria extends Cliente  implements LiberacaoComercial{
 
     private int numeroDePadeiros;
 
@@ -20,5 +20,15 @@ public class ClientePadaria extends Cliente {
     public String prioridadeEntrega(){
         String prioridade = "Baixa";
         return prioridade;
+    }
+
+    @Override
+    public boolean estaLiberado(){
+        return getLimiteCredito() >0 && numeroDePadeiros >= 1;
+    }
+
+    @Override
+    public String descricao() {
+        return getNome();
     }
 }
