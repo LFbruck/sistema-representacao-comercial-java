@@ -1,5 +1,11 @@
 
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.FilterWriter;
+import java.io.IOException;
 import java.util.Scanner;
+
+import javax.imageio.plugins.bmp.BMPImageWriteParam;
 
 public class SistemaRepresentacaoComercial{
     public static void main(String[] args){
@@ -133,11 +139,11 @@ public class SistemaRepresentacaoComercial{
                 
                 
                 }catch(OperacaoComercialException e){
-                    status = "FALHA: "+ getMensagem();
-                    System.out.println("Erro: Limite invalido:  " +e.getMensagem());
+                    status = "FALHA: "+ e.getMessage();
+                    System.out.println("Erro: Limite invalido:  " +e.getMessage());
                 }finally{
                     tentativasOperacao +=1;
-                    registrarHisotrico("Tentativa " + tentativasOperacao + " - Cliente: " +
+                    registrarHistorico("Tentativa " + tentativasOperacao + " - Cliente: " +
                     clienteSelecionado.getNome() + " - Valor Pedido: R$" + valorPedido + "-> " + status );
                 }
                 break;
@@ -405,6 +411,18 @@ public class SistemaRepresentacaoComercial{
         }
         return resultados;
 
+    }
+
+    public static void registrarHistorico(String linha){
+        try(BufferedWriter writer = new BufferedWriter(new FileWriter("historico_operacoes.txt", true))) {
+
+            writer.write(linha);
+            writer.newLine();
+
+            
+        }catch(IOException e){
+            System.out.println("Erro na gravação do historico de oprações: " + e.getMessage());
+        }
     }
             
         
