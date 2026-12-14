@@ -44,6 +44,7 @@ public class SistemaRepresentacaoComercial{
             System.out.println("4 - Verificar Clientes Liberados");
             System.out.println("5 - Fazer Novo Pedido (*Tratamento de exceções)");
             System.out.println("6 - Historico de Pedidos/Operações");
+            System.out.println("7 - Empresas/Produtos Representados (*Busca binaria)");
 
             
             System.out.println("0 - SAIR");
@@ -155,6 +156,7 @@ public class SistemaRepresentacaoComercial{
 
             case 6:
                 exibirHistorico();
+                break;
             default:
                 System.out.println("Erro: opcao invalida!");
                 break;
