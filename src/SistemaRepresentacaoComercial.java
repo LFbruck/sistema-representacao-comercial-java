@@ -153,7 +153,8 @@ public class SistemaRepresentacaoComercial{
                 }
                 break;
 
-
+            case 6:
+                exibirHistorico();
             default:
                 System.out.println("Erro: opcao invalida!");
                 break;
