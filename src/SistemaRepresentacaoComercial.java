@@ -31,10 +31,14 @@ public class SistemaRepresentacaoComercial{
         String[] empresasRepresentadas = {"Buaiz Alimentos","Baly Brasil","Intencion"};
 
         String[][] catalogoProdutos = {
-    {"Farinha de Trigo Numero Um 1Kg","Farinha de Trigo Regina 1Kg","Farinha Extra-Clara 25Kg","Mistura p/ Bolo Regina 400g","Mistura p/ Brownie Regina 400g"},
-    {"Baly Kids 220ml","Energetico Baly 1L","Energetico Baly 2L","Energetico Baly 473ml"},
-    {"Gin Intencion 900ml","Ice Limão Intencion 250ml","Master Gold 90ml","Vodka Intencion 900ml"
-}
+        {"Farinha de Trigo Numero Um 1Kg","Farinha Extra-Clara 25Kg","Mistura p/ Bolo Regina 400g","Mistura p/ Brownie Regina 400g"},
+        {"Baly Kids 220ml","Energetico Baly 1L","Energetico Baly 2L","Energetico Baly 473ml"},
+        {"Gin Intencion 900ml","Ice Limão Intencion 250ml","Master Gold 90ml","Vodka Intencion 900ml"}
+        };
+        int[][] identificadoresProdutos = {
+            { 1, 2, 3, 4 }, 
+            { 1, 2, 3, 4 },    
+            { 1, 2, 3, 4 }     
 };
 
         Scanner scanner = new Scanner(System.in);
@@ -178,17 +182,38 @@ public class SistemaRepresentacaoComercial{
                 System.out.println("\nSelecione de qual empresa voce quer visualizar os produtos: ");
                 int idEmpresa = Integer.parseInt(scanner.nextLine().trim())-1;
 
-                if(idEmpresa < 0 || idEmpresa >= empresasRepresentadas.length){
+                if(idEmpresa < 0 || idEmpresa >= identificadoresProdutos.length){
                     System.out.println("Opcão invalida... de volta ao menu...");
                     break;
                 }
 
-                int[] idProduto
+                int[] idProdutos = identificadoresProdutos[idEmpresa];
+                String[] linhaNomes = catalogoProdutos[idEmpresa];
+                System.out.printf("\nProdutos da %s:%n", empresasRepresentadas[idEmpresa]);
+
+                for(int x=0; x< idProdutos.length;x+=1){
+                    System.out.printf("%d - %s%n", idProdutos[x], linhaNomes[x]);
+
+                }
+                System.out.println("Digite o numero do produto que voce que fazer a busca: ");
+
+                int numeroAlvo = Integer.parseInt(scanner.nextLine().trim());
+                int colunaEncontrada = buscarProdutoLinha(idProdutos, numeroAlvo);
+
+                if(colunaEncontrada !=-1){
+                    System.out.printf("Busca encontrada! Numero %d (%s) --> Linha %d / Coluna %d.%n", numeroAlvo, linhaNomes[colunaEncontrada],idEmpresa,colunaEncontrada);
+
+
+                }else{
+                    System.out.println("Erro: Numero não encontrada nessa empresa escolhida");
+                }
+
+
 
                 
 
 
-                String consultas[] = { }
+                
 
                 break;
             default:
@@ -494,8 +519,16 @@ public class SistemaRepresentacaoComercial{
 
         while(inicio <= fim){
             int meio = inicio + (fim -inicio)/2;
+            if(linha[meio] == produtoAlvo){
+                return meio;
+            }else if( produtoAlvo< linha[meio]){
+                fim = meio -1;
+            }else{
+                inicio = meio +1;
+            }
 
         }
+        return -1;
         
     }
 }
