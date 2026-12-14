@@ -208,6 +208,21 @@ public class SistemaRepresentacaoComercial{
                     System.out.println("Erro: Numero não encontrada nessa empresa escolhida");
                 }
 
+                System.out.println("\n----------------------------------------------");
+                System.out.println("As 3 buscas que o exercico pediu:");
+
+                int buscaExistente1 = buscarProdutoLinha(identificadoresProdutos[0], 1);
+                int buscaExistente2= buscarProdutoLinha(identificadoresProdutos[2],4);
+                int buscaInexistente = buscarProdutoLinha(identificadoresProdutos[1],99);
+
+                System.out.println("Busca 1 existente ( id=1/linha=0): " + (buscaExistente1!=-1 ? "encotrada na linha 0, coluna: "
+                + buscaExistente1 + "(" + catalogoProdutos[0][buscaExistente1] + ")": "nao encontrado"));
+
+                 System.out.println("Busca 2 existente ( id = 4 / linha 2): " + (buscaExistente1!=-1 ? "encotrada na linha 2, coluna: "
++ buscaExistente1 + "(" + catalogoProdutos[0][buscaExistente1] + ")": "nao encontrado"));
+
+                System.out.println("Busca 3 existente ( id = 99 / linha = 1): " + (buscaExistente1!=-1 ? "encotrada na linha 1, coluna: "+ buscaExistente1 + "(" + catalogoProdutos[0][buscaExistente1] + ")": "nao encontrado"));
+
 
 
                 
