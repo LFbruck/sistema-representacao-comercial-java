@@ -28,6 +28,15 @@ public class SistemaRepresentacaoComercial{
             padariaTesteInterface,distirbuidorTesteInterface,supermercadoTesteInterface,liberacaoComercialSemEstado
         };
 
+        String[] empresasRepresentadas = {"Buaiz Alimentos","Baly Brasil","Intencion"};
+
+        String[][] catalogoProdutos = {
+    {"Farinha de Trigo Numero Um 1Kg","Farinha de Trigo Regina 1Kg","Farinha Extra-Clara 25Kg","Mistura p/ Bolo Regina 400g","Mistura p/ Brownie Regina 400g"},
+    {"Baly Kids 220ml","Energetico Baly 1L","Energetico Baly 2L","Energetico Baly 473ml"},
+    {"Gin Intencion 900ml","Ice Limão Intencion 250ml","Master Gold 90ml","Vodka Intencion 900ml"
+}
+};
+
         Scanner scanner = new Scanner(System.in);
         int opcao = -1;
 
@@ -156,6 +165,31 @@ public class SistemaRepresentacaoComercial{
 
             case 6:
                 exibirHistorico();
+                break;
+
+            case 7:
+                System.out.println("\\n----------------------------");
+                System.out.println("--->    EMPRESAS REPRESENTADAS: ");
+
+                for(int i=0; i< empresasRepresentadas.length; i+=1){
+                    System.out.printf("(%d) - %s%n", i+1, empresasRepresentadas[i]);
+
+                }
+                System.out.println("\nSelecione de qual empresa voce quer visualizar os produtos: ");
+                int idEmpresa = Integer.parseInt(scanner.nextLine().trim())-1;
+
+                if(idEmpresa < 0 || idEmpresa >= empresasRepresentadas.length){
+                    System.out.println("Opcão invalida... de volta ao menu...");
+                    break;
+                }
+
+                int[] idProduto
+
+                
+
+
+                String consultas[] = { }
+
                 break;
             default:
                 System.out.println("Erro: opcao invalida!");
@@ -453,10 +487,15 @@ public class SistemaRepresentacaoComercial{
     }
             
         
-    
-
-
-
-
 }
+    public static int buscarProdutoLinha(int[] linha, int produtoAlvo){
+        int inicio = 0;
+        int fim = linha.length -1;
+
+        while(inicio <= fim){
+            int meio = inicio + (fim -inicio)/2;
+
+        }
+        
+    }
 }
