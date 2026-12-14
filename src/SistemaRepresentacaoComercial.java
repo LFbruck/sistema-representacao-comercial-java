@@ -33,6 +33,7 @@ public class SistemaRepresentacaoComercial{
             System.out.println("2 - Normalização de Dados");
             System.out.println("3 - Visualizar Clientes Cadastrados no Sistema (Interface)");
             System.out.println("4 - Verificar Clientes Liberados");
+            System.out.println("5 - Fazer Novo Pedido");
             
             System.out.println("0 - SAIR");
             opcao = scanner.nextInt();
@@ -101,6 +102,46 @@ public class SistemaRepresentacaoComercial{
                     System.out.printf("Cliente (%s) - liberado?: %s%n" ,item.descricao(), item.estaLiberado());
                 }
                 break;
+
+            case 5:
+                int tentativasOperacao = 0;
+                System.out.println("------------------");
+                System.out.println("----> Novo pedido ");
+                
+
+                for(int i=0; i< clientesCadastrados.length; i+=1){
+                    System.out.printf("%d - %s (Limite: R$%s): %n", i+1,clientesCadastrados[i].getNome(),clientesCadastrados[i].getLimiteCredito() );
+                
+                    
+                }
+                System.out.println("Escolha o numero do cleinte que deseja fazer o pedido: ");
+                int escolhaCliente = Integer.parseInt(scanner.nextLine().trim()) -1;
+
+                if(escolhaCliente < 0 || escolhaCliente >= clientesCadastrados.length){
+                    System.out.println("Escolha invalida. Cancelando...");
+                    break;
+                }
+
+                Cliente clienteSelecionado = clientesCadastrados[escolhaCliente];
+                System.out.println("Informe o valor total do pedido R$:");
+                double valorPedido = Double.parseDouble(scanner.nextLine().trim().replace(",","."));
+
+                String status = "SUCESSO";
+                try{
+                    clienteSelecionado.aprovarPedido(valorPedido);
+                    System.out.printf("O pedido para o %s, no valor de R$%.2f, foi aprovado com sucesso!",clienteSelecionado.getNome(),valorPedido);
+                
+                
+                }catch(OperacaoComercialException e){
+                    status = "FALHA: "+ getMensagem();
+                    System.out.println("Erro: Limite invalido:  " +e.getMensagem());
+                }finally{
+                    tentativasOperacao +=1;
+                    registrarHisotrico("Tentativa " + tentativasOperacao + " - Cliente: " +
+                    clienteSelecionado.getNome() + " - Valor Pedido: R$" + valorPedido + "-> " + status );
+                }
+                break;
+
 
             default:
                 System.out.println("Erro: opcao invalida!");
