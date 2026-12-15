@@ -1,5 +1,11 @@
 import com.fasterxml.jackson.annotation.JsonSubTypes;
+
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
+
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME,include= JsonTypeInfo.As.PROPERTY, property = "tipoCliente")
+@JsonSubTypes({ @JsonSubTypes.Type(value = ClientePadaria.class, name = "padaria"), @JsonSubTypes.Type(value = ClienteSupermercado.class, name = "supermercado"),@JsonSubTypes.Type(value = ClienteDistribuidor.class, name = "distribuidor")})
+
+
 public abstract class Cliente {
 
     public enum PorteCliente{
