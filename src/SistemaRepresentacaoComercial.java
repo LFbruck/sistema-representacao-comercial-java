@@ -228,6 +228,10 @@ public class SistemaRepresentacaoComercial{
                 System.out.println("Busca 3 INEXISTENTE ( id = 99 / linha = 1): " + (buscaInexistente!=-1 ? "encotrada na linha 1, coluna: "+ buscaInexistente + "(" + catalogoProdutos[0][buscaExistente1] + ")": "nao encontrado"));
 
                 break;
+
+            case 8:
+                executarModuloJson(clientesCadastrados);
+                break;
             default:
                 System.out.println("Erro: opcao invalida!");
                 break;
@@ -594,7 +598,7 @@ public class SistemaRepresentacaoComercial{
         System.out.printf("%n Cliente com limite maior que R$%.2f (filtro lambda): %n", limiteMinimoFiltro);
 
         for(Cliente cliente : clientesAltoLimite){
-            System.out.printf("Cliente: %2 - %s - Limite: R$%.2f%n", cliente.getNome(), cliente.getUf(), cliente.getLimiteCredito());
+            System.out.printf("Cliente: %s - %s - Limite: R$%.2f%n", cliente.getNome(), cliente.getUf(), cliente.getLimiteCredito());
 
     
         }
