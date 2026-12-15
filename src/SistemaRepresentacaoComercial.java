@@ -612,4 +612,16 @@ public class SistemaRepresentacaoComercial{
 
 
     }
+    
+
+    public static List<Cliente> filtrarClientes(List<Cliente> clientes, FiltroCliente filtroCliente){
+        List<Cliente> resultado = new ArrayList<>();
+
+        for(Cliente cliente: clientes){
+            if(filtroCliente.testar(cliente)){
+
+                resultado.add(cliente);
+            }
+        }
+    }
 }
