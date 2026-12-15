@@ -1,4 +1,3 @@
-
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -58,8 +57,8 @@ public class SistemaRepresentacaoComercial{
             System.out.println("5 - Fazer Novo Pedido (*Tratamento de exceções)");
             System.out.println("6 - Historico de Pedidos/Operações");
             System.out.println("7 - Empresas/Produtos Representados (*Busca binaria)");
-
-            
+            System.out.println("8 - *Exercicio 11 (Carteira/JSON/Resumo/Filtro)");
+           
             System.out.println("0 - SAIR");
             opcao = scanner.nextInt();
             scanner.nextLine();
@@ -79,7 +78,7 @@ public class SistemaRepresentacaoComercial{
                 System.out.println("---> Clientes Cadastrados:");
                 String alterar;
                 if(clientesCadastrados == null || clientesCadastrados.length ==0){
-                    System.out.println("Nenhum cleinte ativo cadastrado");
+                    System.out.println("Nenhum clinte ativo cadastrado");
 
                 }else{
                     for(Cliente cliente : clientesCadastrados){
