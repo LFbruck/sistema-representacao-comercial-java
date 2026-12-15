@@ -1,8 +1,11 @@
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class ClienteDistribuidor extends Cliente implements LiberacaoComercial {
 
     private int numeroAproxDeClientes;
-
-    public ClienteDistribuidor(String nome, String uf, double limiteCredito, String codigoCliente, PorteCliente porte, int numeroAproxDeClientes){
+    @JsonCreator
+    public ClienteDistribuidor(@JsonProperty("nome") String nome,@JsonProperty("uf") String uf,@JsonProperty("limiteCredito") double limiteCredito,@JsonProperty("codigoCliente") String codigoCliente,@JsonProperty("porte") PorteCliente porte,@JsonProperty("numeroDeClientes") int numeroAproxDeClientes){
         super(nome,uf,limiteCredito,codigoCliente,porte);
         this.numeroAproxDeClientes = numeroAproxDeClientes;
     }
