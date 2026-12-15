@@ -1,0 +1,78 @@
+[ {
+  "nome" : "Fabrica de Doces Brasil",
+  "uf" : "MG",
+  "limiteCredito" : 140000.0,
+  "codigoCliente" : "DI0101",
+  "porte" : "MEDIO",
+  "numeroDeClientes" : 95
+}, {
+  "nome" : "Royal Supermercados",
+  "uf" : "RJ",
+  "limiteCredito" : 520000.0,
+  "codigoCliente" : "SM0201",
+  "porte" : "GRANDE",
+  "numeroDeLojas" : 24
+}, {
+  "nome" : "Padaria Milkpao",
+  "uf" : "MG",
+  "limiteCredito" : 12000.0,
+  "codigoCliente" : "PA0102",
+  "porte" : "PEQUENO",
+  "numeroDePadeiros" : 3
+}, {
+  "nome" : "Stock Atacrejo",
+  "uf" : "RJ",
+  "limiteCredito" : 260000.0,
+  "codigoCliente" : "DI0201",
+  "porte" : "MEDIO",
+  "numeroDeClientes" : 160
+}, {
+  "nome" : "Supermercado Perola",
+  "uf" : "RJ",
+  "limiteCredito" : 185000.0,
+  "codigoCliente" : "SM0202",
+  "porte" : "MEDIO",
+  "numeroDeLojas" : 9
+}, {
+  "nome" : "Bramil Supermercados",
+  "uf" : "RJ",
+  "limiteCredito" : 610000.0,
+  "codigoCliente" : "SM0203",
+  "porte" : "GRANDE",
+  "numeroDeLojas" : 32
+}, {
+  "nome" : "Padaria Agua na Boca",
+  "uf" : "MG",
+  "limiteCredito" : 32000.0,
+  "codigoCliente" : "PA0103",
+  "porte" : "MEDIO",
+  "numeroDePadeiros" : 6
+}, {
+  "nome" : "Padaria Pra Lis",
+  "uf" : "MG",
+  "limiteCredito" : 14500.0,
+  "codigoCliente" : "PA0104",
+  "porte" : "PEQUENO",
+  "numeroDePadeiros" : 3
+}, {
+  "nome" : "Padaria Manchester",
+  "uf" : "MG",
+  "limiteCredito" : 10000.0,
+  "codigoCliente" : "IU7654",
+  "porte" : "PEQUENO",
+  "numeroDePadeiros" : 4
+}, {
+  "nome" : "Fleipan",
+  "uf" : "MG",
+  "limiteCredito" : 300000.0,
+  "codigoCliente" : "PP8323",
+  "porte" : "MEDIO",
+  "numeroDeClientes" : 387
+}, {
+  "nome" : "Grupo Bahamas",
+  "uf" : "MG",
+  "limiteCredito" : 900000.0,
+  "codigoCliente" : "AS2394",
+  "porte" : "GRANDE",
+  "numeroDeLojas" : 85
+} ]

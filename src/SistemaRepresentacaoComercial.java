@@ -65,7 +65,7 @@ public class SistemaRepresentacaoComercial{
             System.out.println("6 - Historico de Pedidos/Operações");
             System.out.println("7 - Empresas/Produtos Representados (*Busca binaria)");
             System.out.println("8 - *Exercicio 11 (Carteira/JSON/Resumo/Filtro)");
-            System.out.println("9 - Buscar Clientes por Estado (*Exercicio");
+            System.out.println("9 - Buscar Clientes por Estado (*Exercicio)");
            
             System.out.println("0 - SAIR");
             opcao = scanner.nextInt();
@@ -234,6 +234,8 @@ public class SistemaRepresentacaoComercial{
 
             case 8:
                 executarModuloJson(clientesCadastrados);
+                break;
+            case 9:
                 break;
             default:
                 System.out.println("Erro: opcao invalida!");
