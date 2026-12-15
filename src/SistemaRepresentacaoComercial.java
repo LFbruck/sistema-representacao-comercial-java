@@ -623,5 +623,22 @@ public class SistemaRepresentacaoComercial{
                 resultado.add(cliente);
             }
         }
+
+        return resultado;
+    }
+    public static void apresentarDestaque(DestaqueComercial destaque){
+        Cliente cliente = destaque.cliente();
+
+        String mensagm = switch(cliente){
+
+            case ClientePadaria padarias -> "Tipo Padaria (Fornos) - Motivo: " + destaque.justificava();
+            case ClienteSupermercado supermercado -> "Tipo: Supermercado - Lojas: " + supermercado.getNumeroDeLojas();
+            case ClienteDistribuidor distribuidor -> "Tipo: Distirbuidor -  Clientes atendidos: " + distribuidor.getNumeroDeClientes();
+
+            default -> "Tipo:padrao - " + destaque.justificava();
+
+        
+        };
+        System.out.printf("Destaque: %s (%s) ---> %s%n", cliente.getNome(), cliente.getUf(), mensagm);
     }
 }
