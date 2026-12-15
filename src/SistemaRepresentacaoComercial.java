@@ -5,7 +5,10 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.FilterWriter;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
+
 
 
 
@@ -537,5 +540,40 @@ public class SistemaRepresentacaoComercial{
         }
         return -1;
         
+    }
+
+    public static int contarClientesPorPorte(List<Cliente> listaClientes, Cliente.PorteCliente porte){
+        int contador = 0;
+        for(Cliente cliente: listaClientes){
+            if(cliente.getPorte() == porte){
+                contador +=1;
+            }
+        }
+        return contador;
+    }
+
+    public static void executarModuloJson(Cliente[] clientesCadastrados){
+        List<Cliente> carteiraClientes = new ArrayList<>();
+
+        for (Cliente cliente : clientesCadastrados){
+            carteiraClientes.add(cliente);
+        }
+        System.out.println("\n ---> Coleções, Lmabda e Resumo: ");
+        
+        System.out.println("Total de Clientes ativos na carteira: " + carteiraClientes.size());
+
+        int clientesGrande = contarClientesPorPorte(carteiraClientes, Cliente.PorteCliente.GRANDE);
+        System.out.println("\nCliente de porte Grande: " + clientesGrande);
+        int clientesMedio = contarClientesPorPorte(carteiraClientes, Cliente.PorteCliente.MEDIO);
+        System.out.println("Cliente de porte Medio: " + clientesMedio);
+        int clientesPequeno = contarClientesPorPorte(carteiraClientes, (Cliente.PorteCliente.PEQUENO));
+        System.out.println("Cliente de porte pequeno: " + clientesPequeno);
+
+        List<String> nomesOrdenados = new ArrayList<>();
+        for(Cliente cliente : carteiraClientes){
+            nomesOrdenados.add(cliente.getNome()); 
+        }
+        
+        Collections.sort(nomesOrdenados);
     }
 }
