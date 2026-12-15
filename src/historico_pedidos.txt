@@ -1,2 +1,0 @@
-Tentativa 1 - Cliente: Padaria Manchester - Valor Pedido: R$50.0-> SUCESSO
-Tentativa 1 - Cliente: Grupo Bahamas - Valor Pedido: R$10000.0-> SUCESSO

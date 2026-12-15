@@ -8,7 +8,7 @@ import java.io.FilterWriter;
 import java.io.IOException;
 import java.util.Scanner;
 
-import javax.imageio.plugins.bmp.BMPImageWriteParam;
+
 
 public class SistemaRepresentacaoComercial{
     public static void main(String[] args){
@@ -222,13 +222,6 @@ public class SistemaRepresentacaoComercial{
 + buscaExistente2 + "(" + catalogoProdutos[2][buscaExistente2] + ")": "nao encontrado"));
 
                 System.out.println("Busca 3 INEXISTENTE ( id = 99 / linha = 1): " + (buscaInexistente!=-1 ? "encotrada na linha 1, coluna: "+ buscaInexistente + "(" + catalogoProdutos[0][buscaExistente1] + ")": "nao encontrado"));
-
-
-
-                
-
-
-                
 
                 break;
             default:

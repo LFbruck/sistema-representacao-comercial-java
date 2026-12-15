@@ -1,2 +1,0 @@
-Tentativa 1 - Cliente: Fleipan - Valor Pedido: R$1.0-> SUCESSO
-Tentativa 1 - Cliente: Padaria Manchester - Valor Pedido: R$900000.0-> FALHA: Limite de credito excedido! Valor pedido: 900000.0 - Limite Atual: 10000.0
