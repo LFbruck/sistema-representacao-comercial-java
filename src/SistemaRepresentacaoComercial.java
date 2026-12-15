@@ -53,7 +53,7 @@ public class SistemaRepresentacaoComercial{
      
         do{
 
-            System.out.println("Selecione uma opcão: ");
+            System.out.println("\nSelecione uma opcão: ");
             System.out.println("1 - Analise de NF (valores/atrasos)");
             System.out.println("2 - Normalização de Dados");
             System.out.println("3 - Visualizar Clientes Cadastrados no Sistema (Interface)");
@@ -62,6 +62,7 @@ public class SistemaRepresentacaoComercial{
             System.out.println("6 - Historico de Pedidos/Operações");
             System.out.println("7 - Empresas/Produtos Representados (*Busca binaria)");
             System.out.println("8 - *Exercicio 11 (Carteira/JSON/Resumo/Filtro)");
+            System.out.println("9 - *Exercicio 11 (Carteira/JSON/Resumo/Filtro)");
            
             System.out.println("0 - SAIR");
             opcao = scanner.nextInt();
@@ -555,6 +556,14 @@ public class SistemaRepresentacaoComercial{
 
     public static void executarModuloJson(Cliente[] clientesCadastrados){
         List<Cliente> carteiraClientes = new ArrayList<>();
+        carteiraClientes.add(new ClienteDistribuidor("Fabrica de Doces Brasil", "MG", 140000.0, "DI0101", Cliente.PorteCliente.MEDIO, 95));
+        carteiraClientes.add(new ClienteSupermercado("Royal Supermercados", "RJ", 520000.0, "SM0201", Cliente.PorteCliente.GRANDE, 24));
+        carteiraClientes.add(new ClientePadaria("Padaria Milkpao", "MG", 12000.0, "PA0102", Cliente.PorteCliente.PEQUENO, 3));
+        carteiraClientes.add(new ClienteDistribuidor("Stock Atacrejo", "RJ", 260000.0, "DI0201", Cliente.PorteCliente.MEDIO, 160));
+        carteiraClientes.add(new ClienteSupermercado("Supermercado Perola", "RJ", 185000.0, "SM0202", Cliente.PorteCliente.MEDIO, 9));
+        carteiraClientes.add(new ClienteSupermercado("Bramil Supermercados", "RJ", 610000.0, "SM0203", Cliente.PorteCliente.GRANDE, 32));
+        carteiraClientes.add(new ClientePadaria("Padaria Agua na Boca", "MG", 32000.0, "PA0103", Cliente.PorteCliente.MEDIO, 6));
+        carteiraClientes.add(new ClientePadaria("Padaria Pra Lis", "MG", 14500.0, "PA0104", Cliente.PorteCliente.PEQUENO, 3));
 
         for (Cliente cliente : clientesCadastrados){
             carteiraClientes.add(cliente);
@@ -582,7 +591,7 @@ public class SistemaRepresentacaoComercial{
         double limiteMinimoFiltro = 500000.0;
         List<Cliente> clientesAltoLimite = carteiraClientes.stream().filter(cliente -> cliente.getLimiteCredito()
      >= limiteMinimoFiltro).toList();
-        System.out.printf("%n Cliente com limite maior que R$%.f (filtro lambda): %n", limiteMinimoFiltro);
+        System.out.printf("%n Cliente com limite maior que R$%.2f (filtro lambda): %n", limiteMinimoFiltro);
 
         for(Cliente cliente : clientesAltoLimite){
             System.out.printf("Cliente: %2 - %s - Limite: R$%.2f%n", cliente.getNome(), cliente.getUf(), cliente.getLimiteCredito());
