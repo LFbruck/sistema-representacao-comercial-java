@@ -1,3 +1,1 @@
-public record ResumoSistema ( int totalClientes, long totalGrandePorte, double somaLimitesCredito){
-    
-}
+public record ResumoSistema (int totalClientes, long totalGrandePorte, double somaLimitesCredito){}
