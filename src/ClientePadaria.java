@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 public class ClientePadaria extends Cliente  implements LiberacaoComercial{
 
     private int numeroDePadeiros;
-
+    @JsonCreator
     public ClientePadaria(@JsonProperty("nome") String nome,@JsonProperty("uf") String uf,@JsonProperty("limiteCredito")  double limiteCredito, @JsonProperty("codigoCliente") String codigoCliente, @JsonProperty("porte") PorteCliente porte,@JsonProperty("numeroDePadeiros") int numeroDePadeiros){
         super(nome,uf,limiteCredito,codigoCliente,porte);
         this.numeroDePadeiros = numeroDePadeiros;
