@@ -10,6 +10,9 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Scanner;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 
 
 
@@ -613,6 +616,26 @@ public class SistemaRepresentacaoComercial{
         System.out.println("Total de clientes: " + resumo.totalClientes());
         System.out.println("Total clientes porte GRANDE: " + resumo.totalGrandePorte());
         System.out.printf("Soma dos limites de credito: R$ %.2f%n", resumo.somaLimitesCredito());
+
+        File arquivoJson = new File("carteira_clientes.json");
+        ObjectMapper mapper = new ObjectMapper();
+
+        try {
+            mapper.writerWithDefaultPrettyPrinter().writeValue(arquivoJson, carteiraClientes);
+            System.out.println("\nCarteira salva em JSON com Sucesso em: " + arquivoJson.getAbsolutePath());
+
+            List<Cliente> carteiraCarregada = mapper.readValue(
+                    arquivoJson,
+                    new TypeReference<List<Cliente>>() {}
+            );
+            System.out.println("Carteira de cliente foi lida do JSON com sucesso! Clientes carregados: " + carteiraCarregada.size());
+            for (Cliente c : carteiraCarregada) {
+                System.out.printf("  - [%s] %s (%s) -- Limite: R$ %.2f%n",
+                        c.getClass().getSimpleName(), c.getNome(), c.getUf(), c.getLimiteCredito());
+            }
+        } catch (IOException e) {
+            System.out.println("Erro ao salvar/ler JSON  " + e.getMessage());
+        }
 
 
     }
