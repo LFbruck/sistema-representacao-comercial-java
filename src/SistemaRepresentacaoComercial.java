@@ -6,6 +6,7 @@ import java.io.FileWriter;
 import java.io.FilterWriter;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Scanner;
 
@@ -576,11 +577,30 @@ public class SistemaRepresentacaoComercial{
         
         Collections.sort(nomesOrdenados);
 
-        System.out.println("Nome dos clientes ordenados: " + nomesOrdenados);
+        System.out.println("\nNome dos clientes ordenados: " + nomesOrdenados);
 
         double limiteMinimoFiltro = 500000.0;
         List<Cliente> clientesAltoLimite = carteiraClientes.stream().filter(cliente -> cliente.getLimiteCredito()
      >= limiteMinimoFiltro).toList();
+        System.out.printf("%n Cliente com limite maior que R$%.f (filtro lambda): %n", limiteMinimoFiltro);
+
+        for(Cliente cliente : clientesAltoLimite){
+            System.out.printf("Cliente: %2 - %s - Limite: R$%.2f%n", cliente.getNome(), cliente.getUf(), cliente.getLimiteCredito());
+
+    
+        }
+
+        double somaLimites = 0;
+        for(Cliente cliente : carteiraClientes){
+            somaLimites += cliente.getLimiteCredito();
+        }
+        ResumoSistema resumo = new ResumoSistema(carteiraClientes.size(), clientesGrande, somaLimites);
+        System.out.println("\n------------------------------------");
+        System.out.println("---> Resumo da Carteira (record):");
+        System.out.println("Total de clientes: " + resumo.totalClientes());
+        System.out.println("Total clientes porte GRANDE: " + resumo.totalGrandePorte());
+        System.out.printf("Soma dos limites de credito: R$ %.2f%n", resumo.somaLimitesCredito());
+
 
     }
 }
