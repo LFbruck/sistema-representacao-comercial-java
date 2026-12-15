@@ -1,5 +1,8 @@
 @FunctionalInterface
-public class FiltroCliente {
+public interface FiltroCliente {
     boolean testar(Cliente cliente);
+
     
-}
+} 
+    
+
