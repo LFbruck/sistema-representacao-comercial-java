@@ -575,5 +575,12 @@ public class SistemaRepresentacaoComercial{
         }
         
         Collections.sort(nomesOrdenados);
+
+        System.out.println("Nome dos clientes ordenados: " + nomesOrdenados);
+
+        double limiteMinimoFiltro = 500000.0;
+        List<Cliente> clientesAltoLimite = carteiraClientes.stream().filter(cliente -> cliente.getLimiteCredito()
+     >= limiteMinimoFiltro).toList();
+
     }
 }
