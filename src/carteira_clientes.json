@@ -1,4 +1,5 @@
 [ {
+  "tipoCliente" : "distribuidor",
   "nome" : "Fabrica de Doces Brasil",
   "uf" : "MG",
   "limiteCredito" : 140000.0,
@@ -6,6 +7,7 @@
   "porte" : "MEDIO",
   "numeroDeClientes" : 95
 }, {
+  "tipoCliente" : "supermercado",
   "nome" : "Royal Supermercados",
   "uf" : "RJ",
   "limiteCredito" : 520000.0,
@@ -13,6 +15,7 @@
   "porte" : "GRANDE",
   "numeroDeLojas" : 24
 }, {
+  "tipoCliente" : "padaria",
   "nome" : "Padaria Milkpao",
   "uf" : "MG",
   "limiteCredito" : 12000.0,
@@ -20,6 +23,7 @@
   "porte" : "PEQUENO",
   "numeroDePadeiros" : 3
 }, {
+  "tipoCliente" : "distribuidor",
   "nome" : "Stock Atacrejo",
   "uf" : "RJ",
   "limiteCredito" : 260000.0,
@@ -27,6 +31,7 @@
   "porte" : "MEDIO",
   "numeroDeClientes" : 160
 }, {
+  "tipoCliente" : "supermercado",
   "nome" : "Supermercado Perola",
   "uf" : "RJ",
   "limiteCredito" : 185000.0,
@@ -34,6 +39,7 @@
   "porte" : "MEDIO",
   "numeroDeLojas" : 9
 }, {
+  "tipoCliente" : "supermercado",
   "nome" : "Bramil Supermercados",
   "uf" : "RJ",
   "limiteCredito" : 610000.0,
@@ -41,6 +47,7 @@
   "porte" : "GRANDE",
   "numeroDeLojas" : 32
 }, {
+  "tipoCliente" : "padaria",
   "nome" : "Padaria Agua na Boca",
   "uf" : "MG",
   "limiteCredito" : 32000.0,
@@ -48,6 +55,7 @@
   "porte" : "MEDIO",
   "numeroDePadeiros" : 6
 }, {
+  "tipoCliente" : "padaria",
   "nome" : "Padaria Pra Lis",
   "uf" : "MG",
   "limiteCredito" : 14500.0,
@@ -55,6 +63,7 @@
   "porte" : "PEQUENO",
   "numeroDePadeiros" : 3
 }, {
+  "tipoCliente" : "padaria",
   "nome" : "Padaria Manchester",
   "uf" : "MG",
   "limiteCredito" : 10000.0,
@@ -62,6 +71,7 @@
   "porte" : "PEQUENO",
   "numeroDePadeiros" : 4
 }, {
+  "tipoCliente" : "distribuidor",
   "nome" : "Fleipan",
   "uf" : "MG",
   "limiteCredito" : 300000.0,
@@ -69,6 +79,7 @@
   "porte" : "MEDIO",
   "numeroDeClientes" : 387
 }, {
+  "tipoCliente" : "supermercado",
   "nome" : "Grupo Bahamas",
   "uf" : "MG",
   "limiteCredito" : 900000.0,

@@ -10,8 +10,10 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Scanner;
 
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.jsontype.impl.LaissezFaireSubTypeValidator;
 
 
 
@@ -564,6 +566,8 @@ public class SistemaRepresentacaoComercial{
     }
 
     public static void executarModuloJson(Cliente[] clientesCadastrados){
+
+        
         List<Cliente> carteiraClientes = new ArrayList<>();
         carteiraClientes.add(new ClienteDistribuidor("Fabrica de Doces Brasil", "MG", 140000.0, "DI0101", Cliente.PorteCliente.MEDIO, 95));
         carteiraClientes.add(new ClienteSupermercado("Royal Supermercados", "RJ", 520000.0, "SM0201", Cliente.PorteCliente.GRANDE, 24));
@@ -621,9 +625,13 @@ public class SistemaRepresentacaoComercial{
 
         File arquivoJson = new File("carteira_clientes.json");
         ObjectMapper mapper = new ObjectMapper();
+        
+
 
         try {
-            mapper.writerWithDefaultPrettyPrinter().writeValue(arquivoJson, carteiraClientes);
+            mapper.writerFor(new TypeReference<List<Cliente>>() {})
+                  .withDefaultPrettyPrinter()
+                  .writeValue(arquivoJson, carteiraClientes);
             System.out.println("\nCarteira salva em JSON com Sucesso em: " + arquivoJson.getAbsolutePath());
 
             List<Cliente> carteiraCarregada = mapper.readValue(
