@@ -255,8 +255,23 @@ public class SistemaRepresentacaoComercial{
                 for (Cliente c : clientesCadastrados) {
                     carteiraBusca.add(c);
                 }
+                System.out.println("Informe a UF que deseja filtrar (ex: MG / RJ): ");
+                String ufBusca = scanner.nextLine().trim().toUpperCase();
+                List<Cliente> clientesFiltrados = filtrarClientes(carteiraBusca,cliente -> cliente.getUf().equalsIgnoreCase(ufBusca));
 
-                
+                if (clientesFiltrados.isEmpty()) {
+                    System.out.println("Nenhum cliente de " + ufBusca + " encontrado.");
+                } else {
+                    System.out.printf("\n Clientes encontrados em %s (%d):%n", ufBusca, clientesFiltrados.size());
+                    for (Cliente c : clientesFiltrados) {
+                        System.out.printf("-> [%s] %s (%s) - Limite: R %.2f%n",c.getCodigoCliente(), c.getNome(), c.getPorte(), c.getLimiteCredito());
+                    }
+
+                    System.out.println("\n---> Destaques Comerciais (Pattern Matchinng) :");
+                    for (Cliente c : clientesFiltrados) {
+                        DestaqueComercial destaque = new DestaqueComercial(c, "Cliente ativo na região de " + ufBusca);apresentarDestaque(destaque);
+                    }
+                }
                 break;
             default:
                 System.out.println("Erro: opcao invalida!");
