@@ -331,8 +331,9 @@ public class SistemaRepresentacaoComercial{
                 }
 
                 novaLista[clientesCadastrados.length] = novoCliente;
-                
+
                 clientesCadastrados = novaLista;
+                System.out.println("O cliente foi cadastrado com sucesso!" + novoCliente.resumo());
 
                 break;
             default:
