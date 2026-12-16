@@ -61,7 +61,7 @@ public class SistemaRepresentacaoComercial{
             System.out.println("\nSelecione uma opcão: ");
             System.out.println("1 - Aprovação de Pedido - Analise de NF (valores/atrasos)");
             System.out.println("2 - Normalização de Dados");
-            System.out.println("3 - Visualizar Clientes Cadastrados no Sistema (Interface)");
+            System.out.println("3 - Visualizar Clientes Cadastrados no Sistema/Alteração de limite de credito (Interface)");
             System.out.println("4 - Verificar Clientes Liberados");
             System.out.println("5 - Fazer Novo Pedido (*Tratamento de exceções)");
             System.out.println("6 - Historico de Pedidos/Operações");
