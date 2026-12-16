@@ -59,7 +59,7 @@ public class SistemaRepresentacaoComercial{
         do{
 
             System.out.println("\nSelecione uma opcão: ");
-            System.out.println("1 - Analise de NF (valores/atrasos)");
+            System.out.println("1 - Aprovação de Pedido - Analise de NF (valores/atrasos)");
             System.out.println("2 - Normalização de Dados");
             System.out.println("3 - Visualizar Clientes Cadastrados no Sistema (Interface)");
             System.out.println("4 - Verificar Clientes Liberados");
@@ -68,6 +68,7 @@ public class SistemaRepresentacaoComercial{
             System.out.println("7 - Empresas/Produtos Representados (*Busca binaria)");
             System.out.println("8 - Carteira de Clientes *Exercicio 11 (JSON/Resumo/Filtro)");
             System.out.println("9 - Buscar Clientes por Estado (*Exercicio 12)");
+            System.out.println("10 - Cadastrar Novo Cliente (Padari,Supermercado,Distribuidor)");
            
             System.out.println("0 - SAIR");
             opcao = scanner.nextInt();
@@ -272,6 +273,67 @@ public class SistemaRepresentacaoComercial{
                         DestaqueComercial destaque = new DestaqueComercial(c, "Cliente ativo na região de " + ufBusca);apresentarDestaque(destaque);
                     }
                 }
+                break;
+
+            case 10:
+                System.out.println("\n-------------------------");
+                System.out.println("---> Cadastrar novo cliente: ");
+
+                System.out.println("1- Padaria");
+                System.out.println("2- Supermercado");
+                System.out.println("3- Distribuidor");
+                System.out.println("escolha o tipo de cliente que quer cadastra: ");
+                int tipoCliente = Integer.parseInt(scanner.nextLine().trim());
+
+                if(tipoCliente<1 || tipoCliente> 3){
+                    System.out.println("Escolha invalida... cancelando");
+                    break;
+                }
+                System.out.print("Nome do cliente: ");
+                String nome = scanner.nextLine().trim();
+                System.out.print("UF (MG,RJ): ");
+                String uf = scanner.nextLine().trim().toUpperCase();
+                System.out.print("Limite de credito (Passará por avaliação interna): ");
+                double limiteCredito = Double.parseDouble(scanner.nextLine().trim().replace(",", "."));
+
+                System.out.print("Codigo cliente (ex: PA0105): ");
+                String codigoCliente = scanner.nextLine().trim().toUpperCase();
+                System.out.println("Porte do cliente(1-PEQUENO/2-MEDIO/3-GRANDE/4-REDE): ");
+                int porteEscolhido = Integer.parseInt(scanner.nextLine().trim());
+
+                Cliente.PorteCliente porte = switch (porteEscolhido) {
+                    case 1 -> Cliente.PorteCliente.PEQUENO;
+                    case 2 -> Cliente.PorteCliente.MEDIO;
+                    case 3 -> Cliente.PorteCliente.GRANDE;
+                    case 4 -> Cliente.PorteCliente.REDE;
+                    default -> Cliente.PorteCliente.PEQUENO;
+                };
+                Cliente novoCliente = null;
+
+                if (tipoCliente == 1) {
+                    System.out.print("Numero de pedeiros: ");
+                    int qtd = Integer.parseInt(scanner.nextLine().trim());
+                    novoCliente = new ClientePadaria(nome, uf, limiteCredito, codigoCliente, porte, qtd);
+                } else if (tipoCliente == 2) {
+                    System.out.print("Numero de lojas: ");
+                    int qtd = Integer.parseInt(scanner.nextLine().trim());
+                    novoCliente = new ClienteSupermercado(nome, uf, limiteCredito, codigoCliente, porte, qtd);
+                } else {
+                    System.out.print("Numero de clientes atendidos: ");
+                    int qtd = Integer.parseInt(scanner.nextLine().trim());
+                    novoCliente = new ClienteDistribuidor(nome, uf, limiteCredito, codigoCliente, porte, qtd);
+                }
+                
+
+                Cliente[] novaLista = new Cliente[clientesCadastrados.length + 1];
+                for (int i = 0; i < clientesCadastrados.length; i++) {
+                    novaLista[i] = clientesCadastrados[i];
+                }
+
+                novaLista[clientesCadastrados.length] = novoCliente;
+                
+                clientesCadastrados = novaLista;
+
                 break;
             default:
                 System.out.println("Erro: opcao invalida!");
