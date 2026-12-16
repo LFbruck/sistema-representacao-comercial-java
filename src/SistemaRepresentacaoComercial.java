@@ -238,6 +238,25 @@ public class SistemaRepresentacaoComercial{
                 executarModuloJson(clientesCadastrados);
                 break;
             case 9:
+
+                System.out.println("\n------------------------------------");
+                System.out.println("----> Busca de Clientes por Estado e Destaques:");
+                
+
+                List<Cliente> carteiraBusca = new ArrayList<>();
+                carteiraBusca.add(new ClienteDistribuidor("Fabrica de Doces Brasil", "MG", 140000.0, "DI0101", Cliente.PorteCliente.MEDIO, 95));
+                carteiraBusca.add(new ClienteSupermercado("Royal Supermercados", "RJ", 520000.0, "SM0201", Cliente.PorteCliente.GRANDE, 24));
+                carteiraBusca.add(new ClientePadaria("Padaria Milkpao", "MG", 12000.0, "PA0102", Cliente.PorteCliente.PEQUENO, 3));
+                carteiraBusca.add(new ClienteDistribuidor("Stock Atacrejo", "RJ", 260000.0, "DI0201", Cliente.PorteCliente.MEDIO, 160));
+                carteiraBusca.add(new ClienteSupermercado("Supermercado Perola", "RJ", 185000.0, "SM0202", Cliente.PorteCliente.MEDIO, 9));
+                carteiraBusca.add(new ClienteSupermercado("Bramil Supermercados", "RJ", 610000.0, "SM0203", Cliente.PorteCliente.GRANDE, 32));
+                carteiraBusca.add(new ClientePadaria("Padaria Agua na Boca", "MG", 32000.0, "PA0103", Cliente.PorteCliente.MEDIO, 6));
+                carteiraBusca.add(new ClientePadaria("Padaria Pra Lis", "MG", 14500.0, "PA0104", Cliente.PorteCliente.PEQUENO, 3));
+                for (Cliente c : clientesCadastrados) {
+                    carteiraBusca.add(c);
+                }
+
+                
                 break;
             default:
                 System.out.println("Erro: opcao invalida!");
