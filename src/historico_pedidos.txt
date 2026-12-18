@@ -1,0 +1,2 @@
+Tentativa 1 - Cliente: Padaria Manchester - Valor Pedido: R$9.99999999E8-> FALHA: Limite de credito excedido! Valor pedido: 9.99999999E8 - Limite Atual: 10000.0
+Tentativa 1 - Cliente: Padaria Manchester - Valor Pedido: R$100.0-> SUCESSO
