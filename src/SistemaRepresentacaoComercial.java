@@ -68,7 +68,7 @@ public class SistemaRepresentacaoComercial{
             System.out.println("7 - Empresas/Produtos Representados (*Busca binaria)");
             System.out.println("8 - Carteira de Clientes *Exercicio 11 (JSON/Resumo/Filtro)");
             System.out.println("9 - Buscar Clientes por Estado (*Exercicio 12)");
-            System.out.println("10 - Cadastrar Novo Cliente (Padari,Supermercado,Distribuidor)");
+            System.out.println("10 - Cadastrar Novo Cliente (Padaria,Supermercado,Distribuidor)");
            
             System.out.println("0 - SAIR");
             opcao = scanner.nextInt();
